@@ -25,6 +25,10 @@ UTF-16 -> UTF-8
 ## Boost -> Foobar
 UTF-16 -> UTF-16 or UTF-8
 
+Foobar上でboost::filesystem::pathとして表現される場合はUTF-16、std::stringとして表現される場合はUTF-8。
+
+Boost.Filesystem.Pathはchar(やその配列、std::stringなど)でコンストラクタを呼んだりそれらを連結したりすると、**UTF-8ではなく**システム依存のマルチバイト文字列(ここではcp932)と解釈する。
+
 
 # macOS or other Unix OS
 
