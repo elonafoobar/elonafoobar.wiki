@@ -1,20 +1,19 @@
-TODO: translate this page
+# Assumptions
 
+Foobar hold string in UTF-8 except for `boost::filesystem::filepath` on Windows.
 
-# 前提
+However, we will implement conversion from cp932(Shift-JIS) to UTF-8 since Elona is mainly played on Japanese Windows.
 
-Foobarは内部的にはUTF-8で文字列を保持する。例外はWindows環境でのファイルパス
+For file IO, Foobar uses UTF-8 without BOM. There are some exceptions:
 
-ただし、これまでElonaが日本語Windows環境(cp932)で遊ばれてきたことを鑑み、cp932との変換機構のみ実装する
-
-ファイルIOは常にUTF-8 BOMなし
-
-セーブデータ、autopick.txt、config.jsonもUTF-8 BOMなし
+- Some text files
+  - input: UTF-8 without BOM/with BOM
+  - output: UTF-8 without BOM.
 
 
 # Windows
 
-ファイルパスはUTF-16
+Encoding of filepath is UTF-16.
 
 ## Foobar -> Legacy C API(like Lua)
 UTF-16 -> cp932
@@ -25,12 +24,12 @@ UTF-16 -> UTF-8
 ## Boost -> Foobar
 UTF-16 -> UTF-16 or UTF-8
 
-Foobar上でboost::filesystem::pathとして表現される場合はUTF-16、std::stringとして表現される場合はUTF-8。
+In Foobar's source code, use UTF-16 for `boost::filesystem::filepath`; UTF-8 for `std::string` or `char*`.
 
-Boost.Filesystem.Pathはchar(やその配列、std::stringなど)でコンストラクタを呼んだりそれらを連結したりすると、**UTF-8ではなく**システム依存のマルチバイト文字列(ここではcp932)と解釈する。
+Note: On Japanese Windows, `Boost.Filesystem.Path` regards `char*` as cp932. Thus, DO NOT call constructor or `boost::filesystem::path` directly or concatenate `boost::filesystem::path` with `char*` directly because we use UTF-8 for `std::string` and `char*`. You need call functions that convert encoding properly.
 
 
 # macOS or other Unix OS
 
-ファイルパスはUTF-8
+Encoding of filepath is UTF-8.
 
