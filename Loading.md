@@ -1,12 +1,11 @@
 TODO: translate
 
-# 遅延読み込み
+# Lazy loading
 
-特にMOD関連・画像、音声関連
-画像・音声を全読み込みはありえない
+Especially, MODs, graphics, and sounds.
 
 
-# 存在しないものを参照した場合
+# If referring to null entity
 
 - 対処は物によって異なる
   - エラーになるものとならないものがある
@@ -15,15 +14,13 @@ TODO: translate
 - SkillやTraitは持っていないものとする
 - Itemは生成に失敗する
 
+# If referring to null resources
 
-# 存在しない画像・音声を参照した場合
-
-- 画像は表示されない
-- 音声は再生されない
+- Do not render images.
+- Do not play sounds.
 
 
-エラーはすべて記録される
-
+All errors and warnings are reported.
 
 
 フォルダ名が関わるのはMODとセーブのみ
