@@ -11,8 +11,8 @@
 - omake
   - omake overhaul
     - omake overhaul modify Ex
+      - omake overhaul modify Ex Sukutu Edition
     - omake overhaul readjust
-    - omake overhaul Sukutu Edition
   - omake MMA
     - omake MMA hack
   - omake LSD
