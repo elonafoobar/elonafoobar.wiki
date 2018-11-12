@@ -2,37 +2,39 @@
 
 ## Vanilla
 
-- vanilla 1.16 stable
-- vanilla 1.16 stable Xmas edition
-- vanilla 1.22 develop
+- [vanilla116] vanilla 1.16 stable
+- [vanilla116xmas] vanilla 1.16 stable Xmas edition
+- [vanilla122] vanilla 1.22 develop
 
 ## Omake family
 
-- omake
-  - omake overhaul
-    - omake overhaul modify Ex
-      - omake overhaul modify Ex Sukutu Edition
-    - omake overhaul readjust
-  - omake MMA
-    - omake MMA hack
-  - omake LSD
-  - omake baby
+- [omake] omake
+  - [oo] omake overhaul
+    - [oom] omake overhaul modify (Ex)
+      - [oomse] omake overhaul modify Sukutu Edition
+        - [oomsest] omake overhaul modify Sukutu Edition South Tyris
+    - [oor] omake overhaul readjust
+  - [mma] omake MMA
+    - [mmah] omake MMA hack
+  - [lsd] omake LSD
+  - [baby] omake baby
 
 
 ## Other variants
 
-- orehack
-- elm
-- Me
-- URW
-- AA
-- BF
-  - FFHP
-- ADDT
-- mewmew
-- lom
-- elx
-- etg
-- NS
-- plus
-  - plus Custom (E+C)
+- [orehack] orehack
+- [elm] elm
+- [me] Me
+- [urw] URW
+- [aa] AA
+- [bf] BF
+  - [ffhp] FFHP
+- [addt] ADDT
+- [mewmew] mewmew
+- [lom] lom
+- [elx] elx
+- [etg] etg
+- [ns] NS
+- [plus] plus
+  - [pluscustom] plus Custom (E+C)
+    - [pluscustomg] plus Custom-G
