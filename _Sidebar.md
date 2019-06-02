@@ -5,5 +5,6 @@
   * [Loading and storing of assets](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Loading-and-storing-of-assets)
   * [Encoding](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Encoding)
   * [Misc.](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Misc.)
+  * [Development policy](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Elona-foobar-development-policy)
 * Planning
   * [Plan: Data declaration system](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Plan:-Data-declaration-system)
