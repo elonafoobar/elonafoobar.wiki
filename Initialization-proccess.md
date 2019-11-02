@@ -18,24 +18,28 @@ Note: there are several differences between this document and the current implem
 ## Elona foobar
 
 1. Initialize logger.
-2. Parse command line arguments. The most important one is `--profile`.
-3. Load the global configuration (`config.hcl`) and get the default profile. It will be used if `--profile` is not passed to.
-4. Set profile-local directories like `save/`.
-5. Load pre-loaded configuration (`profile/{current profile}/config.hcl`). E.g., screen size, music and sound, and language. The option of `mods` is significant, which defines enabled mods and versions in the current profile. Note that any config definition files have not been loaded so that validations for these options are hard-coded.
-6. Initialize `snail`.
-7. Load a font. If no font provided, `snail` attempts to load the bundled Japanese font. If the font does not exist, `snail` tries to fallback to the bundled English font. Then, if not found too, raises an error and aborts. The loaded font will be used  for the language selection menu and the loading screen.
-8. If `language` option is unset, you need to select language.
-    1. List available languages from `locale/` directory. Each subdirectory must have `meta.hcl` file at least. The file defines meta information about the language. Now, we need `name` and `english_name` fields.
-    2. Show language selection menu. `name` and `english_name` fields are displayed. System messages like "Please select your language" are provided in Japanese and English. The reason why we load Japanese font if no font is specified is that the bundled English font does not have Japanese glyphs needed here.
-9. Load the language's meta information file (`locale/{current language}/meta.hcl`. It can define `default_font` field, the suitable font for the language. If it is different from the current loaded font, unload the current one and load the specified font.
-10. Show loading screen. The following processes are performed asynchronously.
-11. Initialize the Lua engine. All of Lua modules are initialized here.
-12. Start mod installation stage.
-    1. Traverse `mod/` folder and get the list of zip files whose filename matches `/[0-9a-z_]-[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}\.zip/` (e.g., lomias-1.2.3).
-    2. Expand each zip file unless the folder which has the same name already exist.
-    3. Copy mods listed in profile-local config file from `mod/` to `profile/{current profile}/mod/` if needed, removing the version identifier from the folder name. If the mod has already existed, remove it first.
-14. Load mod manifests. Also calculate the loading order based on the dependency graph, checking version requirements are all satisfied.
-15. Load configuration.
-16. Load keybindings.
-17. Load locale resources.
-18. Call `init.lua` for each mod.
+1. Parse command line arguments. The most important one is `--profile` to specify the profile.
+1. If `--profile` option is not passed to the program or the profile is invalid or cannot be found, load `profile` option from the global configuration file (`config.json`). If the option is not set or the profile is invalid or cannot be found, use `default` as the default profile. If the profile `default` does not exist, create it first.
+1. Set profile-local directories.
+1. Load preinit options from the profile-local configuration file (`profile/<current profile>/config.json`), e.g., screen size. As any config schema files have not been loaded yet, validations against them have to be hard-coded.
+    - Some fundamental GUI settings to show the loading screen.
+    - Some of network-related settings. They are referenced when foobar downloads mods.
+1. Initialize the graphics library, `snail`.
+1. Load the bundled Japanese or English font. If both are removed by the user, try to fallback some font in `font/` folder. If there is no available font, the program aborts.
+1. Show loading screen. The following initialization processes are performed concurrently.
+1. Initialize the global Lua state.
+1. Export some of C++ native APIs to the Lua state.
+1. Load the enabled mod list from `profile/<current profile>/mod.json`.
+1. Perform *sync-index* operation. Now, we have *the mod index*, a complete list of the available mods and their dependency information.
+1. Load the lock file (`profile/<current profile>/_lock.json`).
+1. Resolve mod dependencies with the existing information, `base.mod.mods` settings, the mod index, and the lock file.
+1. Update or install mods if needed.
+1. Scan meta information of the all mods (`<mod folder>/mod.json`).
+1. Load configuration schemas (`<mod folder>/config_schema.lua`).
+1. Load all the rest configuration from the profile-local configuration file.
+1. Initialize I18N-related (internationalization).
+    1. Make the list of the available languages. Some mods may add extra languages.
+    1. Check whether `base.language.language` option is valid or not.
+    1. If the setting has no value or the language is unavailable, query which language the user will use.
+1. Call `init.lua` for each mod.
+1. Call `data.lua` for each mod.
