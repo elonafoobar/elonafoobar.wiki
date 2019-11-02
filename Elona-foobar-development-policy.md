@@ -11,7 +11,7 @@ This post tries to answer these question.
 
 ## Principle
 
-1. Elona foobar must be an Elona.
+1. Elona foobar must be an elona.
 2. Elona foobar must not crash or freeze.
 3. Elona foobar must be improved.
 
