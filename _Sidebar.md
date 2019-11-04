@@ -1,10 +1,10 @@
-* [Home](https://github.com/ElonaFoobar/ElonaFoobar/wiki)
+* [Home](https://github.com/elonafoobar/elonafoobar/wiki)
 * Notes
-  * [Initialization proccess](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Initialization-proccess)
-  * [Game data pipeline](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Game-data-pipeline)
-  * [Loading and storing of assets](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Loading-and-storing-of-assets)
-  * [Encoding](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Encoding)
-  * [Misc.](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Misc.)
-  * [Development policy](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Elona-foobar-development-policy)
+  * [Initialization process](https://github.com/elonafoobar/elonafoobar/wiki/Initialization-process)
+  * [Game data pipeline](https://github.com/elonafoobar/elonafoobar/wiki/Game-data-pipeline)
+  * [Loading and storing of assets](https://github.com/elonafoobar/elonafoobar/wiki/Loading-and-storing-of-assets)
+  * [Encoding](https://github.com/elonafoobar/elonafoobar/wiki/Encoding)
+  * [Misc.](https://github.com/elonafoobar/elonafoobar/wiki/Misc.)
+  * [Development policy](https://github.com/elonafoobar/elonafoobar/wiki/Elona-foobar-development-policy)
 * Planning
-  * [Plan: Data declaration system](https://github.com/ElonaFoobar/ElonaFoobar/wiki/Plan:-Data-declaration-system)
+  * [Plan: Data declaration system](https://github.com/elonafoobar/elonafoobar/wiki/Plan:-Data-declaration-system)
